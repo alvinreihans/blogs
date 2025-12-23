@@ -1,16 +1,15 @@
 # Blogster
 
-Theme: **minimal**
+Theme: **sleek**
 
 Blogster is a collection of beautiful, accessible and performant blog templates built with [Astro](https://astro.build) and [Markdoc](https://markdoc.dev).
 
-Check out the demo here - [Blogster minimal template](https://blogster-minimal.netlify.app).
+Check out the demo here - [Blogster sleek template](https://blogster-sleek.netlify.app).
 
-## Minimal Template
+## Sleek Template
 
-A light weight theme built with plain old HTML and CSS. No external fonts or icons. Zero JavaScript. You get a full functional nice looking blog that loads super fast.
+A beautiful, performant and accessible theme built with [Tailwind](https://tailwindcss.com).
 
-- **Lean**. No external fonts or icons. Zero JavaScript. Zero Runtime. Only ~6kB.
 - **Fast**. Fast by default. Astro websites are engineered to be fast and load before you could blink, even when not cached.
 - **Dark mode**. All themes have light/dark mode built-in.
 - **Mobile first**. Responsive and loads fast in all devices.
@@ -45,7 +44,6 @@ Easy.
 Thanks to other templates that inspired this theme.
 
 - [Official Astro Blog template](https://github.com/withastro/astro/tree/main/examples/blog)
-- [Bear Blog](https://github.com/HermanMartinus/bearblog/).
 
 ## License
 

@@ -3,7 +3,6 @@ import { readAll } from "../lib/markdoc/read";
 import { project } from "../lib/markdoc/frontmatter.schema";
 import PageLayout from "../layouts/PageLayout.astro";
 import PageMeta from "../components/PageMeta.astro";
-import ExternalLinkIcon from "../components/ui/icons/external-link.astro";
 import { SITE_TITLE } from "../config";
 
 const projects = await readAll({
@@ -34,19 +33,20 @@ const sortedProjects = projects
             day: "numeric",
           });
           return (
-            <li class="project">
+            <li class="grid grid-cols-[1fr] md:grid-cols-[1fr_auto] mb-3 md:gap-2 items-start">
               <div class="title">
-                <a href={project.frontmatter.url} target="_blank">
+                <a
+                  href={project.frontmatter.url}
+                  target="_blank"
+                  class="unset hover:text-text-link"
+                >
                   <span>{project.frontmatter.title}</span>
-                  <ExternalLinkIcon
-                    class="icon-realign"
-                    title="Link to project"
-                    height={16}
-                    width={16}
-                  />
+                  <span>
+                    <i class="ml-1 mr-1 text-[12px] pb-2 fa-solid fa-up-right-from-square" />
+                  </span>
                 </a>
               </div>
-              <div class="publish-date">
+              <div class="text-text-muted text-sm italic pt-1">
                 <time datetime={project.frontmatter.date.toISOString()}>
                   {formattedDate}
                 </time>
@@ -58,47 +58,3 @@ const sortedProjects = projects
     </ul>
   </section>
 </PageLayout>
-
-<style>
-  ul {
-    list-style-type: none;
-    padding: unset;
-  }
-
-  .project {
-    display: grid;
-    grid-template-columns: 1fr;
-    line-height: 1.5;
-  }
-
-  @media (min-width: 640px) {
-    .project {
-      grid-template-columns: 1fr auto;
-      /* gap: 2rem; */
-    }
-  }
-
-  .project + .project {
-    padding-top: 0.5rem;
-  }
-
-  .title a {
-    color: var(--text);
-    border-bottom: none;
-  }
-
-  .title a:hover {
-    color: var(--text-link);
-  }
-
-  .icon-realign {
-    margin-bottom: -1.5px;
-    margin-left: 2px;
-  }
-
-  .publish-date {
-    color: var(--text-muted);
-    font-size: 0.875rem;
-    font-style: italic;
-  }
-</style>

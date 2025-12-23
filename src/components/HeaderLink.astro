@@ -16,23 +16,8 @@ const isActive = isHome || isOtherPages
   href={href}
   class:list={[
     className,
-    { active: isActive },
-    "header-link unset",
-    "animated",
-    "gradient-colors",
+    { "show": isActive },
+    "unset animated-link",
   ]}
   {...props}
 ><slot /></a>
-<style>
-  a.gradient-colors {
-    --animated-underline-from: var(--text-heading);
-    --animated-underline-to: var(--text-heading);
-  }
-
-  .header-link {
-    text-decoration: none;
-    color: var(--text-heading);
-    border-bottom: none;
-    margin: 0;
-  }
-</style>
